@@ -66,7 +66,7 @@ if ! cmp -s "${DIR}/run/unit" "$UNIT"; then
 fi
 sudo systemctl enable --quiet "$NAME"
 sudo systemctl restart "$NAME"
-for i in $(seq 30); do
+for i in $(seq 60); do
     code=$(curl -s -m 5 -o /dev/null -w '%{http_code}' -X OPTIONS http://127.0.0.1:8083/camera/whep || true)
     [ "$code" = 204 ] && break
     sleep 1
