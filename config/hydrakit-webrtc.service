@@ -1,0 +1,23 @@
+# Written by hydrakit-webrtc's install.sh; changes here are lost.
+[Unit]
+Description=HydraKit WebRTC camera feed
+After=network.target crowsnest.service
+
+[Service]
+User=@USER@
+WorkingDirectory=@DIR@
+ExecStart=@DIR@/bin/mediamtx @DIR@/run/mediamtx.yml
+Restart=on-failure
+RestartSec=10
+# Sovol's firmware runs Klipper on core 1. The feed stays on core 3, and gets
+# only the time nothing else there wants. (CPUQuota does nothing here: Sovol's
+# kernel is built without it.)
+CPUAffinity=3
+CPUSchedulingPolicy=idle
+IOSchedulingClass=idle
+MemoryMax=300M
+OOMScoreAdjust=900
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

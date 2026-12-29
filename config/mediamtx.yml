@@ -1,0 +1,46 @@
+# Written by install.sh from config/mediamtx.yml; changes here are lost.
+# Everything but WebRTC is off, and only this printer can send a picture in.
+logLevel: warn
+api: false
+metrics: false
+pprof: false
+playback: false
+ui: false
+rtmp: false
+hls: false
+srt: false
+moq: false
+
+# ffmpeg's way in (scripts/stream.sh)
+rtsp: true
+rtspTransports: [tcp]
+rtspAddress: 127.0.0.1:8654
+
+# Sovol's nginx passes /webcam4/ on to port 8083. The picture itself goes
+# straight to the browser, from port 8189. No server on the internet is asked.
+webrtc: true
+webrtcAddress: 127.0.0.1:8083
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8189
+webrtcICEServers2: []
+
+# A password for sending: through nginx, everybody is 127.0.0.1.
+authMethod: internal
+authInternalUsers:
+  - user: any
+    permissions:
+      - action: read
+        path: camera
+  - user: hydrakit
+    pass: "@KEY@"
+    permissions:
+      - action: publish
+        path: camera
+
+paths:
+  camera:
+    # ffmpeg runs only while somebody watches
+    runOnDemand: @DIR@/scripts/stream.sh
+    runOnDemandRestart: true
+    runOnDemandStartTimeout: 20s
+    runOnDemandCloseAfter: 5s
