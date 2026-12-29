@@ -1,22 +1,25 @@
 # hydrakit-webrtc
 
 A WebRTC feed of the Sovol M1D's chamber camera, beside the one in Sovol's
-firmware. Video in H.264 instead of single JPEG pictures: smoother, for less
-bandwidth.
+firmware: video in H.264 instead of single JPEG pictures.
 
-**EXPERIMENTAL: tested on an emulated M1D only, never on a real printer.** The
-printer's processor encodes the video. How much that takes on the real M1D has
-not been measured, so watch your first print with the feed open.
+**RETIRED: too slow on the real M1D, not recommended.** Tried on a real, idle
+printer on 2026-12-29: about 6 pictures per second at 1280x720 (the size the
+camera delivers with Sovol's settings), with processor core 3 fully busy.
+Klipper showed no trouble, but it was never tried during a print. Sovol's own
+feed is the better one.
+
+The processor has to encode the video here. The M1D's chip has a hardware
+encoder, but Sovol's 4.9 kernel has no open driver for it, and Allwinner's
+library has no license that allows passing it on.
 
 ## Install
 
-It is a plugin of [HydraKit](https://github.com/DIEHARDave/hydrakit), off until
-you turn it on: `PLUGINS` in Mainsail's or Fluidd's console, or
-`ENABLE_PLUGIN NAME=hydrakit-webrtc`.
+It is not in HydraKit's plugin list. See "By hand" below.
 
 The camera "M1D WebRTC" then is in Mainsail's and Fluidd's list. The old camera
-stays; hide the one you don't want in the interface's webcam settings. Turning
-the plugin off removes the new camera and leaves the old one as it was.
+stays; hide the one you don't want in the interface's webcam settings.
+`uninstall.sh` removes the new camera and leaves the old one as it was.
 
 ## What it does to the printer
 
